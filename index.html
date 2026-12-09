@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0b061a">
+  <meta name="description" content="Hicham Jeux — Salle d'arcade colorée regroupant tous les jeux web de Hicham.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hicham Jeux">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>Hicham Jeux — Arcade Zone</title>
+</head>
+<body>
+
+  <!-- Fond Arcade Néon Animé -->
+  <div class="arcade-bg" aria-hidden="true">
+    <div class="arcade-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <div class="page-shell">
+
+    <!-- En-tête Arcade -->
+    <header class="hero-arcade">
+      <div class="hero-top">
+        <div class="arcade-pill">
+          <span class="blink-dot"></span>
+          PLAYER 1 READY • ARCADE ZONE
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn-neon btn-random" id="randomBtn" title="Choisir un jeu au hasard">
+            🎲 Jeu Aléatoire
+          </button>
+          <button type="button" class="btn-neon btn-sound" id="soundBtn" title="Activer les sons arcade">
+            🔇 Son OFF
+          </button>
+          <a class="btn-neon" href="https://hichamatlas75-del.github.io/hicham-hub/" target="_blank" rel="noopener">
+            ⬅ Hicham.Hub
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div class="brand-wrap">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="6" y1="12" x2="10" y2="12"/>
+              <line x1="8" y1="10" x2="8" y2="14"/>
+              <circle cx="15" cy="13" r="1" fill="currentColor"/>
+              <circle cx="18" cy="11" r="1" fill="currentColor"/>
+              <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>HICHAM JEUX</h1>
+            <p>Ta salle d'arcade multicolore — choisis ton bloc et lance la partie !</p>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-chip">
+            <strong id="totalGames">12</strong>
+            <span>Jeux</span>
+          </div>
+          <div class="stat-chip stat-pink">
+            <strong>100%</strong>
+            <span>Gratuit</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barre de recherche et filtres par genre -->
+    <section class="controls-bar" aria-label="Recherche et filtres">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Rechercher un jeu (Tetris, Poker, Rami, Sudoku…)" autocomplete="off" aria-label="Rechercher un jeu">
+        <button type="button" class="clear-search" id="clearSearch" aria-label="Effacer la recherche">✕</button>
+      </div>
+
+      <div class="genre-filters" id="genreFilters">
+        <button type="button" class="genre-btn active" data-genre="all" style="--pill-color:#ff2ef5">Tous <span class="g-count">12</span></button>
+        <button type="button" class="genre-btn" data-genre="Arcade" style="--pill-color:#ff6b00">Arcade <span class="g-count">2</span></button>
+        <button type="button" class="genre-btn" data-genre="Puzzle" style="--pill-color:#00d2ff">Puzzle <span class="g-count">3</span></button>
+        <button type="button" class="genre-btn" data-genre="Cartes" style="--pill-color:#00e676">Cartes <span class="g-count">4</span></button>
+        <button type="button" class="genre-btn" data-genre="Réflexion" style="--pill-color:#a855f7">Réflexion <span class="g-count">2</span></button>
+        <button type="button" class="genre-btn" data-genre="Stratégie" style="--pill-color:#ffbe0b">Stratégie <span class="g-count">1</span></button>
+      </div>
+    </section>
+
+    <!-- Grille des 12 blocs colorés animés -->
+    <main>
+      <div class="games-grid" id="gamesGrid">
+
+        <!-- 1. Arrows Blast -->
+        <a class="game-block" data-theme="cyan" data-genre="Puzzle" data-search="Arrows Blast Fleches Arrow Puzzle Casual Reflexion" style="--delay:0.02s" href="https://hichamatlas75-del.github.io/arrows-blast/" target="_blank" rel="noopener">
+          <div class="block-top">
+            <div class="game-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/><path d="M5 5h6"/><path d="M5 19h6"/></svg>
+            </div>
+            <span class="genre-tag">Puzzle</span>
+          </div>
+          <div class="block-body">
+            <h2>Arrows Blast</h2>
+            <p>Jeu de puzzle de flèches : libérez le plateau en lançant les flèches dans le bon ordre.</p>
+          </div>
+          <div class="block-foot">
+            <span class="live-badge">En ligne</span>
+            <span class="play-cta">JOUER ▶</span>
+          </div>
+        </a>
+
+        <!-- 2. Neon Tetris -->
+        <a class="game-block" data-theme="magenta" data-genre="Arcade" data-search="Neon Tetris Arcade Retro Blocs Tetrominos Puzzle Lignes" style="--delay:0.06s" href="https://hichamatlas75-del.github.io/tetris/" target="_blank" rel="noopener">
+          <div class="block-top">
+            <div class="game-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="5" width="6" height="6" rx="1"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="9" y="11" width="6" height="6" rx="1"/><rect x="15" y="11" width="6" height="6" rx="1"/></svg>
+            </div>
+            <span class="genre-tag">Arcade</span>
+          </div>
+          <div class="block-body">
+            <h2>Neon Tetris</h2>
+            <p>Jeu Tetris rétro-néon façon arcade avec synthèse audio, effets visuels et mode hors-ligne.</p>
+          </div>
+          <div class="block-foot">
+            <span class="live-badge">En ligne</span>
+            <span class="play-cta">JOUER ▶</span>
+          </div>
+        </a>
+
+        <!-- 3. Block Drop -->
+        <a class="game-block" data-theme="lime" data-genre="Puzzle" data-search="Block Drop Drop Box Puzzle Blocs Grille Neon Reflexion" style="--delay:0.10s" href="https://hichamatlas75-del.github.io/drop-box/" target="_blank" rel="noopener">
+          <div class="block-top">
+            <div class="game-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <span class="genre-tag">Puzzle</span>
+          </div>
+          <div class="block-body">
+            <h2>Block Drop</h2>
+            <p>Jeu de puzzle néon sur grille : placez les blocs, complétez des lignes et enchaînez les combos.</p>
+          </div>
+          <div class="block-foot">
+            <span class="live-badge">En ligne</span>
+            <span class="play-cta">JOUER ▶</span>
+          </div>
+        </a>
+
+        <!-- 4. Rami 72 -->
+        <a class="game-block" data-theme="emerald" data-genre="Cartes" data-search="Rami 72 Jeu de cartes marocain Cartes Rummy Suites Trios Carres" style="--delay:0.14s" href="https://hichamatlas75-del.github.io/Rami-72/" target="_blank" rel="noopener">
+          <div class="block-top">
+            <div class="game-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="17" rx="2"/><path d="M9.5 9.5 12 12.5 9.5 15.5 7 12.5Z"/><path d="M16 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M6 7h.01M13 18h.01"/></svg>
+            </div>
+            <span class="genre-tag">Cartes</span>
+          </div>
+          <div class="block-body">
+            <h2>Rami 72</h2>
+            <p>Jeu de Rami 72 marocain de 2 à 4 joueurs : suites, trios, carrés et ouverture à 72 points sur tapis vert.</p>
+          </div>
+          <div class="block-foot">
+            <span class="live-badge">En ligne</span>
+            <span class="play-cta">JOUER ▶</span>
+          </div>
+        </a>
+
+        <!-- 5. Mind Lock Pro -->
+        <a class="game-block" data-theme="violet" data-genre="Réflexion" data-search="Mind Lock Pro Deduction Code Secret Reflexion Casse-tete" style="--delay:0.18s" href="https://hichamatlas75-del.github.io/MIND-LOCK-PRO/" target="_blank" rel="noopener">
+          <div class="block-top">
+            <div class="game-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.5"/></svg>
+            </div>
+            <span class="genre-tag">Réflexion</span>
+          </div>
+          <div class="block-body">
+            <h2>Mind Lock Pro</h2>
+            <p>Jeu de réflexion et de déduction logique : déchiffrez et découvrez le code secret.</p>
+          </div>
+          <div class="block-foot">
+            <span class="live-badge">En ligne</span>
+            <span class="play-cta">JOUER ▶</span>
+          </div>
+        </a>
+
+        <!-- 6. Subway Rush -->
+        <a class="game-block" data-theme="orange" data-genre="Arcade" data-search="Subway Rush Runner Train 3D Course" style="--delay:0.22s" href="https://hichamatlas75-del.github.io/subway-rush/" target="_blank" rel="noopener">
+          <div class="block-top">
+            <div class="game-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 3v4M16 3v4M8 18l-2 3M16 18l2 3"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg>
+            </div>
+            <span class="genre-tag">Arcade</span>
+          </div>
+          <div class="block-body">
+            <h2>Subway Rush</h2>
+            <p>Jeu de course infinie façon runner 3D : esquivez les trains, ramassez les pièces et battez vos records.</p>
+          </div>
+          <div class="block-foot">
+            <span class="live-badge">En ligne</span>
+            <span class="play-cta">JOUER ▶</span>
+          </div>
+        </a>
+
+        <!-- 7. Hika-Poker -->
+        <a class="game-block" data-theme="crimson" data-genre="Cartes" data-search="Hika-Poker Texas Holdem Casino Poker Cartes" style="--delay:0.26s" href="https://hichamatlas75-del.github.io/hika-poker/" target="_blank" rel="noopener">
+          <div class="block-top">
+            <div class="game-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.5 7.5 4 10 4 14a5 5 0 0 0 9 3v3h-2v2h6v-2h-2v-3a5 5 0 0 0 9-3c0-4-4.5-6.5-8-12Z"/></svg>
+            </div>
+            <span class="genre-tag">Cartes</span>
+          </div>
+          <div class="block-body">
+            <h2>Hika-Poker</h2>
+            <p>Texas Hold'em Poker en ligne façon casino : blindes, relances et tables immersives.</p>
+          </div>
+          <div class="block-foot">
+            <span class="live-badge">En ligne</span>
+            <span class="play-cta">JOUER ▶</span>
+          </div>
+        </a>
+
+        <!-- 8. Ronda / Uno -->
+        <a class="game-block" data-theme="gold" data-genre="Cartes" data-search="Ronda UNO Ronda/Uno Cartes marocain Darija" style="--delay:0.30s" href="https://hichamatlas75-del.github.io/ronda/" target="_blank" rel="noopener">
+          <div class="block-top">
+            <div class="game-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="17" rx="2"/><path d="M7 4V2.5A1.5 1.5 0 0 1 8.5 1H19a2 2 0 0 1 2 2v13.5a1.5 1.5 0 0 1-1.5 1.5H16"/><circle cx="9.5" cy="12.5" r="2.5"/><path d="M9.5 9.5v6M6.5 12.5h6"/></svg>
+            </div>
+            <span class="genre-tag">Cartes</span>
+          </div>
+          <div class="block-body">
+            <h2>Ronda / Uno</h2>
+            <p>Jeu de cartes traditionnel marocain Ronda avec cartes espagnoles, voix en Darija et mode hors-ligne.</p>
+          </div>
+          <div class="block-foot">
+            <span class="live-badge">En ligne</span>
+            <span class="play-cta">JOUER ▶</span>
+          </div>
+        </a>
+
+        <!-- 9. Sweet Match -->
+        <a class="game-block" data-theme="candy" data-genre="Puzzle" data-search="Sweet Match Match-3 Bonbons Puzzle Reflexion" style="--delay:0.34s" href="https://hichamatlas75-del.github.io/sweet-match/" target="_blank" rel="noopener">
+          <div class="block-top">
+            <div class="game-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="m16 8 4-4a2 2 0 0 1 2 2l-4 4"/><path d="m8 16-4 4a2 2 0 0 1-2-2l4-4"/><path d="m8 8-4-4a2 2 0 0 0-2 2l4 4"/><path d="m16 16 4 4a2 2 0 0 0 2-2l-4-4"/></svg>
+            </div>
+            <span class="genre-tag">Puzzle</span>
+          </div>
+          <div class="block-body">
+            <h2>Sweet Match</h2>
+            <p>Jeu de réflexion Match-3 gourmand, coloré et 100 % original.</p>
+          </div>
+          <div class="block-foot">
+            <span class="live-badge">En ligne</span>
+            <span class="play-cta">JOUER ▶</span>
+          </div>
+        </a>
+
+        <!-- 10. Échecs Classiques -->
+        <a class="game-block" data-theme="amber" data-genre="Stratégie" data-search="Echecs Classiques Chess Strategie FIDE IA" style="--delay:0.38s" href="https://hichamatlas75-del.github.io/classic-chess-web/" target="_blank" rel="noopener">
+          <div class="block-top">
+            <div class="game-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-2-1.5H7L5 21v1h14v-1Z"/><path d="M7 19.5V17a3 3 0 0 1 3-3h1.5l1-2.5-3-1 1-3.5 3 2 3-1.5-1 3.5 1.5 1.5V17a3 3 0 0 1-3 3"/><circle cx="10" cy="6.5" r="1"/></svg>
+            </div>
+            <span class="genre-tag">Stratégie</span>
+          </div>
+          <div class="block-body">
+            <h2>Échecs Classiques</h2>
+            <p>Jeu d'échecs classique selon les règles FIDE : mode 2 joueurs ou contre l'IA solo.</p>
+          </div>
+          <div class="block-foot">
+            <span class="live-badge">En ligne</span>
+            <span class="play-cta">JOUER ▶</span>
+          </div>
+        </a>
+
+        <!-- 11. Solis 52 -->
+        <a class="game-block" data-theme="aqua" data-genre="Cartes" data-search="Solis 52 Solitaire Klondike Spider Cartes Patience" style="--delay:0.42s" href="https://hichamatlas75-del.github.io/solis-52/" target="_blank" rel="noopener">
+          <div class="block-top">
+            <div class="game-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="17" rx="2"/><path d="M7 5V3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2"/><circle cx="9.5" cy="13.5" r="1.5"/></svg>
+            </div>
+            <span class="genre-tag">Cartes</span>
+          </div>
+          <div class="block-body">
+            <h2>Solis 52</h2>
+            <p>Patience Classique (Klondike) et Spider sur tapis de feutre, avec solveur et mode hors ligne.</p>
+          </div>
+          <div class="block-foot">
+            <span class="live-badge">En ligne</span>
+            <span class="play-cta">JOUER ▶</span>
+          </div>
+        </a>
+
+        <!-- 12. Sudoku Online -->
+        <a class="game-block" data-theme="cobalt" data-genre="Réflexion" data-search="Sudoku Online Grille Chiffres Logique Reflexion" style="--delay:0.46s" href="https://sudokuonline-6rq.pages.dev/" target="_blank" rel="noopener">
+          <div class="block-top">
+            <div class="game-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+            </div>
+            <span class="genre-tag">Réflexion</span>
+          </div>
+          <div class="block-body">
+            <h2>Sudoku Online</h2>
+            <p>Jeu de sudoku en ligne, grilles de différents niveaux jouables directement dans le navigateur.</p>
+          </div>
+          <div class="block-foot">
+            <span class="live-badge">En ligne</span>
+            <span class="play-cta">JOUER ▶</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="empty-arcade" id="emptyState">
+        GAME OVER !<br>AUCUN JEU NE CORRESPOND À TA RECHERCHE.
+      </div>
+    </main>
+
+    <footer class="arcade-footer">
+      Hicham Jeux • Tous les jeux de l'atelier <a href="https://hichamatlas75-del.github.io/hicham-hub/" target="_blank" rel="noopener">Hicham.Hub</a>
+    </footer>
+
+  </div>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.game-block'));
+    const genreBtns = Array.from(document.querySelectorAll('.genre-btn'));
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const emptyState = document.getElementById('emptyState');
+    const totalGamesEl = document.getElementById('totalGames');
+    const randomBtn = document.getElementById('randomBtn');
+    const soundBtn = document.getElementById('soundBtn');
+
+    let activeGenre = 'all';
+    let soundEnabled = false;
+    let audioCtx = null;
+
+    const normalize = str => str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    function playBlip(freq = 520, duration = 0.07, type = 'triangle') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.45, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.classList.toggle('active', soundEnabled);
+      soundBtn.textContent = soundEnabled ? '🔊 Son ON' : '🔇 Son OFF';
+      if (soundEnabled) playBlip(660, 0.1, 'square');
+    });
+
+    cards.forEach((card, i) => {
+      card.addEventListener('mouseenter', () => playBlip(380 + i * 28, 0.055, 'triangle'));
+      card.addEventListener('click', () => playBlip(740, 0.11, 'square'));
+    });
+
+    function updateCounts() {
+      totalGamesEl.textContent = cards.length;
+      genreBtns.forEach(btn => {
+        const g = btn.dataset.genre;
+        const c = btn.querySelector('.g-count');
+        if (!c) return;
+        c.textContent = g === 'all'
+          ? cards.length
+          : cards.filter(card => card.dataset.genre === g).length;
+      });
+    }
+
+    function applyFilters() {
+      const q = normalize(searchInput.value.trim());
+      clearSearch.classList.toggle('visible', q.length > 0);
+      let visible = 0;
+
+      cards.forEach(card => {
+        const matchesGenre = activeGenre === 'all' || card.dataset.genre === activeGenre;
+        const text = normalize(`${card.dataset.search} ${card.dataset.genre} ${card.textContent}`);
+        const matchesQuery = text.includes(q);
+        const show = matchesGenre && matchesQuery;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      emptyState.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    genreBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        genreBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeGenre = btn.dataset.genre;
+        playBlip(540, 0.06, 'sine');
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      applyFilters();
+      searchInput.focus();
+    });
+
+    randomBtn.addEventListener('click', () => {
+      const visibleCards = cards.filter(c => !c.classList.contains('hidden'));
+      const pool = visibleCards.length ? visibleCards : cards;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      cards.forEach(c => c.classList.remove('spotlight'));
+      pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      void pick.offsetWidth;
+      pick.classList.add('spotlight');
+      playBlip(880, 0.14, 'square');
+      setTimeout(() => pick.classList.remove('spotlight'), 2000);
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    updateCounts();
+  </script>
+</body>
+</html>
