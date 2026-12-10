@@ -119,20 +119,63 @@ button {
   position: relative;
   border-radius: 30px;
   padding: 26px 28px;
-  background: linear-gradient(135deg, rgba(25, 12, 62, 0.92), rgba(45, 14, 88, 0.86));
+  background: #140a2e;
   border: 2px solid transparent;
   background-clip: padding-box;
   box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.5),
-    0 0 35px rgba(255, 46, 245, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    0 0 35px rgba(255, 46, 245, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
   overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-collage {
+  position: absolute;
+  inset: -6px;
+  z-index: -2;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 4px;
+  transform: scale(1.04);
+  filter: saturate(1.25) brightness(0.68);
+  animation: collagePan 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.hero-collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 6px;
+}
+
+@keyframes collagePan {
+  0%   { transform: scale(1.04) translate(0, 0); }
+  100% { transform: scale(1.1) translate(-10px, -4px); }
+}
+
+.hero-arcade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 7, 42, 0.84) 0%,
+    rgba(35, 11, 74, 0.68) 52%,
+    rgba(16, 7, 42, 0.82) 100%
+  );
+  pointer-events: none;
 }
 
 .hero-arcade::before {
   content: "";
   position: absolute;
   inset: -2px;
+  z-index: 2;
   border-radius: 32px;
   padding: 3px;
   background: linear-gradient(90deg, #ff2ef5, #00f5ff, #39ff14, #ffd600, #ff6b00, #ff2ef5);
@@ -762,6 +805,7 @@ button {
 @media (max-width: 720px) {
   .page-shell { padding: 14px 14px 48px; gap: 16px; }
   .hero-arcade { padding: 18px 18px; border-radius: 24px; }
+  .hero-collage { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); }
   .brand-icon { width: 54px; height: 54px; border-radius: 16px; }
   .brand-icon svg { width: 30px; height: 30px; }
   .hero-stats { width: 100%; }
