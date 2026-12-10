@@ -1,10 +1,22 @@
-const CACHE_NAME = 'hicham-jeux-v1';
+const CACHE_NAME = 'hicham-jeux-v2';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './images/arrows-blast.jpg',
+  './images/neon-tetris.jpg',
+  './images/block-drop.jpg',
+  './images/rami-72.jpg',
+  './images/mind-lock-pro.jpg',
+  './images/subway-rush.jpg',
+  './images/hika-poker.jpg',
+  './images/ronda-uno.jpg',
+  './images/sweet-match.jpg',
+  './images/classic-chess.jpg',
+  './images/solis-52.jpg',
+  './images/sudoku-online.jpg'
 ];
 
 self.addEventListener('install', event => {

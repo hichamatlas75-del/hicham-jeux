@@ -459,8 +459,8 @@ button {
 /* ===== GRILLE DES 12 BLOCS JEUX COLORÉS ET ANIMÉS ===== */
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
 }
 
 /* Chaque jeu a SA propre palette vive et son animation */
@@ -473,17 +473,15 @@ button {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 22px;
+  padding: 0;
   border-radius: var(--radius-xl);
-  background: linear-gradient(145deg, var(--c1) 0%, var(--c2) 100%);
+  background: linear-gradient(155deg, var(--c1) 0%, var(--c2) 100%);
   color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.32);
+  border: 2.5px solid rgba(255, 255, 255, 0.36);
   box-shadow:
     0 14px 32px -10px var(--glow),
     0 8px 0 -2px rgba(0, 0, 0, 0.35),
-    inset 0 2px 0 rgba(255, 255, 255, 0.42);
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
   overflow: hidden;
   isolation: isolate;
   transform: translateY(0) scale(1);
@@ -593,58 +591,77 @@ button {
   50%      { transform: translateY(-5px); }
 }
 
-/* En-tête du bloc */
-.block-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+/* Visuel illustré du jeu en haut du bloc */
+.game-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: rgba(10, 6, 28, 0.45);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.28);
 }
 
-.game-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 18px;
-  background: rgba(10, 6, 28, 0.3);
-  border: 2px solid rgba(255, 255, 255, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(6px);
-  transition: transform 0.3s cubic-bezier(.2, 1.4, .4, 1), background 0.25s;
+.game-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(.2, .8, .2, 1), filter 0.35s ease;
 }
 
-.game-icon svg {
-  width: 28px;
-  height: 28px;
-  color: #fff;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+.game-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 6, 28, 0.08) 0%,
+    rgba(10, 6, 28, 0) 55%,
+    color-mix(in srgb, var(--c2) 55%, rgba(10, 6, 28, 0.5)) 100%
+  );
+  pointer-events: none;
 }
 
-.game-block:hover .game-icon {
-  transform: scale(1.14) rotate(-8deg);
-  background: rgba(10, 6, 28, 0.48);
+.game-block:hover .game-media img,
+.game-block:focus-visible .game-media img {
+  transform: scale(1.1);
+  filter: saturate(1.18) contrast(1.06);
 }
 
 .genre-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
   padding: 5px 12px;
   border-radius: 999px;
   font-family: 'Orbitron', sans-serif;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: rgba(10, 6, 28, 0.34);
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  backdrop-filter: blur(4px);
+  background: rgba(10, 6, 28, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Zone texte & bouton sous l'image */
+.block-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px 20px;
 }
 
 /* Corps du bloc */
 .block-body h2 {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-family: 'Orbitron', sans-serif;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: 0.01em;
   text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
@@ -652,7 +669,7 @@ button {
 
 .block-body p {
   margin: 0;
-  font-size: 14px;
+  font-size: 13.8px;
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.94);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
@@ -749,8 +766,8 @@ button {
   .brand-icon svg { width: 30px; height: 30px; }
   .hero-stats { width: 100%; }
   .stat-chip { flex: 1; padding: 8px 10px; }
-  .games-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-  .game-block { padding: 18px; }
+  .games-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .block-content { padding: 14px 16px 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
