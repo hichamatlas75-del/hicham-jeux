@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hicham-jeux-v2';
+const CACHE_NAME = 'hicham-jeux-v3';
 const ASSETS = [
   './',
   './index.html',
