@@ -274,6 +274,24 @@ button {
   box-shadow: 0 8px 28px rgba(255, 107, 0, 0.65);
 }
 
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.45);
+}
+
+.btn-whatsapp:hover {
+  border-color: #a3ff12;
+  background: linear-gradient(135deg, #2ee673, #15a392);
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.75);
+}
+
+.btn-whatsapp .wa-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
 .btn-sound.active {
   background: linear-gradient(135deg, #00e676, #00b0ff);
   border-color: #fff;
