@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hicham-jeux-v5';
+const CACHE_NAME = 'hicham-jeux-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -16,7 +16,8 @@ const ASSETS = [
   './images/sweet-match.jpg',
   './images/classic-chess.jpg',
   './images/solis-52.jpg',
-  './images/sudoku-online.jpg'
+  './images/sudoku-online.jpg',
+  './images/atlas-quiz.jpg'
 ];
 
 self.addEventListener('install', event => {
